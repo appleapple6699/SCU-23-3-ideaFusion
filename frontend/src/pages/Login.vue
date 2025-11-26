@@ -17,6 +17,7 @@ const submit = async () => {
     const res = await api.post('/users/login', form.value)
     if (res.data.error_code === 0) {
       const u = res.data.data
+      if (u?.is_active === 0) { ElMessage.error('账号已冻结'); return }
       if (u && u.is_admin == null) u.is_admin = u.isAdmin ?? 0
       localStorage.setItem('user', JSON.stringify(u))
       ElMessage.success(u?.is_admin===1 ? '管理员登录成功' : '登录成功')

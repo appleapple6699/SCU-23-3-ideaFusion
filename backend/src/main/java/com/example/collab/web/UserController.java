@@ -30,6 +30,7 @@ public class UserController {
   public ApiResponse<User> login(@RequestBody User u) {
     User exists = userMapper.findByNickname(u.getNickname());
     if (exists == null) return ApiResponse.fail(2002, "用户不存在");
+    if (exists.getIsActive() != null && exists.getIsActive() == 0) return ApiResponse.fail(2004, "账号已冻结");
     if (!exists.getPassword().equals(u.getPassword())) return ApiResponse.fail(2003, "密码错误");
     return ApiResponse.ok(exists);
   }

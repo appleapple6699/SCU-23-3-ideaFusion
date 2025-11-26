@@ -10,6 +10,20 @@
 <script setup>
 import { ref } from 'vue'
 import api from '../../api'
+import { ElMessage } from 'element-plus'
 const form = ref({ title: '', content: '' })
-const publish = async () => { await api.post('/notifications', { ...form.value, groupId: null }) }
+const user = JSON.parse(localStorage.getItem('user')||'null')
+const publish = async () => {
+  try {
+    const res = await api.post('/notifications', { ...form.value, groupId: null, publisherId: user?.user_id, isPinned: 0 })
+    if (res.data?.error_code === 0) {
+      ElMessage.success('发布成功')
+      form.value = { title: '', content: '' }
+    } else {
+      ElMessage.error(res.data?.msg || '发布失败')
+    }
+  } catch (e) {
+    ElMessage.error(e?.message || '网络错误')
+  }
+}
 </script>

@@ -19,6 +19,7 @@
           <el-menu-item index="/leader/notifications">组内通知</el-menu-item>
           <el-menu-item index="/leader/stats">数据统计</el-menu-item>
           <el-menu-item index="/leader/transfer">权限转让</el-menu-item>
+          <el-menu-item index="/leader/groups/apply">申请创建组</el-menu-item>
         </el-sub-menu>
         <el-sub-menu index="member">
           <template #title>组员</template>

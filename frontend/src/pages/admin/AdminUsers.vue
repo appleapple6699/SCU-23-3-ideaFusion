@@ -1,13 +1,13 @@
 <template>
   <el-card header="用户管理">
     <el-table :data="list" stripe>
-      <el-table-column prop="userId" label="用户ID" width="100"/>
+      <el-table-column prop="user_id" label="用户ID" width="100"/>
       <el-table-column prop="nickname" label="昵称"/>
-      <el-table-column prop="isActive" label="状态" width="100"/>
+      <el-table-column prop="is_active" label="状态" width="100"/>
       <el-table-column label="操作" width="220">
         <template #default="{ row }">
-          <el-button size="small" @click="freeze(row.userId)">冻结</el-button>
-          <el-button size="small" type="success" @click="unfreeze(row.userId)">解冻</el-button>
+          <el-button size="small" @click="freeze(row.user_id)">冻结</el-button>
+          <el-button size="small" type="success" @click="unfreeze(row.user_id)">解冻</el-button>
         </template>
       </el-table-column>
     </el-table>

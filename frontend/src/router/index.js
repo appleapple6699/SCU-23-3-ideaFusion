@@ -15,6 +15,7 @@ const routes = [
   { path: '/leader/notifications', component: () => import('../pages/leader/LeaderNotifications.vue') },
   { path: '/leader/stats', component: () => import('../pages/leader/LeaderStats.vue') },
   { path: '/leader/transfer', component: () => import('../pages/leader/LeaderTransfer.vue') },
+  { path: '/leader/groups/apply', component: () => import('../pages/leader/LeaderCreateGroup.vue') },
   { path: '/member/tasks', component: () => import('../pages/member/MemberTasks.vue') },
   { path: '/member/entries/submit', component: () => import('../pages/member/MemberSubmitEntry.vue') },
   { path: '/member/entries/audit', component: () => import('../pages/member/MemberAuditEntries.vue') },

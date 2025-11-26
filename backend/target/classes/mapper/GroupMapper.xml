@@ -10,16 +10,16 @@
     <result property="createdByUserId" column="created_by_user_id"/>
   </resultMap>
   <insert id="insert" parameterType="com.example.collab.domain.Group" useGeneratedKeys="true" keyProperty="groupId">
-    insert into Groups(group_name,description,status,created_by_user_id)
+    insert into `Groups`(group_name,description,status,created_by_user_id)
     values(#{groupName},#{description},#{status},#{createdByUserId})
   </insert>
   <select id="listByStatus" resultMap="GroupMap">
-    select * from Groups where status=#{status} order by created_time desc
+    select * from `Groups` where status=#{status} order by created_time desc
   </select>
   <update id="updateStatus">
-    update Groups set status=#{status} where group_id=#{id}
+    update `Groups` set status=#{status} where group_id=#{id}
   </update>
   <update id="disband">
-    update Groups set status=2 where group_id=#{id}
+    update `Groups` set status=2 where group_id=#{id}
   </update>
 </mapper>
