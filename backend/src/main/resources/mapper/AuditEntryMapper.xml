@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.collab.mapper.AuditEntryMapper">
+  <resultMap id="AuditEntryMap" type="com.example.collab.domain.AuditEntry">
+    <id property="auditEntryId" column="audit_entry_id"/>
+    <result property="entryId" column="entry_id"/>
+    <result property="auditorId" column="auditor_id"/>
+    <result property="auditTime" column="audit_time"/>
+    <result property="auditResult" column="audit_result"/>
+    <result property="description" column="description"/>
+  </resultMap>
+  <insert id="insert" parameterType="com.example.collab.domain.AuditEntry" useGeneratedKeys="true" keyProperty="auditEntryId">
+    insert into AuditEntries(entry_id,auditor_id,audit_result,description)
+    values(#{entryId},#{auditorId},#{auditResult},#{description})
+  </insert>
+  <update id="updateEntryStatus">
+    update Entries set audit_status=1 where entry_id=#{entryId}
+  </update>
+</mapper>

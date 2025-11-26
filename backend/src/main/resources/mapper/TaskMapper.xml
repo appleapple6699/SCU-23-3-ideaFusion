@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.collab.mapper.TaskMapper">
+  <resultMap id="TaskMap" type="com.example.collab.domain.Task">
+    <id property="taskId" column="task_id"/>
+    <result property="groupId" column="group_id"/>
+    <result property="publisherId" column="publisher_id"/>
+    <result property="title" column="title"/>
+    <result property="content" column="content"/>
+    <result property="publishTime" column="publish_time"/>
+    <result property="deadline" column="deadline"/>
+    <result property="isValid" column="is_valid"/>
+  </resultMap>
+  <insert id="insert" parameterType="com.example.collab.domain.Task" useGeneratedKeys="true" keyProperty="taskId">
+    insert into Tasks(group_id,publisher_id,title,content,deadline,is_valid)
+    values(#{groupId},#{publisherId},#{title},#{content},#{deadline},#{isValid})
+  </insert>
+  <update id="update" parameterType="com.example.collab.domain.Task">
+    update Tasks set title=#{title},content=#{content},deadline=#{deadline},is_valid=#{isValid} where task_id=#{taskId}
+  </update>
+  <delete id="delete">
+    delete from Tasks where task_id=#{id}
+  </delete>
+  <select id="listByGroup" resultMap="TaskMap">
+    select * from Tasks where group_id=#{groupId} order by publish_time desc
+  </select>
+  <select id="listAll" resultMap="TaskMap">
+    select * from Tasks order by publish_time desc
+  </select>
+</mapper>

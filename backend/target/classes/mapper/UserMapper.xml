@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.collab.mapper.UserMapper">
+  <resultMap id="UserMap" type="com.example.collab.domain.User">
+    <id property="userId" column="user_id"/>
+    <result property="password" column="password"/>
+    <result property="nickname" column="nickname"/>
+    <result property="groupId" column="group_id"/>
+    <result property="isAdmin" column="is_admin"/>
+    <result property="groupPermission" column="group_permission"/>
+    <result property="isActive" column="is_active"/>
+    <result property="unfreezeDateTime" column="unfreeze_date_time"/>
+    <result property="createdAt" column="created_at"/>
+  </resultMap>
+  <insert id="insert" parameterType="com.example.collab.domain.User" useGeneratedKeys="true" keyProperty="userId" keyColumn="user_id">
+    insert into Users(password,nickname)
+    values(#{password},#{nickname})
+  </insert>
+  <select id="findByNickname" resultMap="UserMap">
+    select * from Users where nickname=#{nickname} limit 1
+  </select>
+  <select id="findById" resultMap="UserMap">
+    select * from Users where user_id=#{id}
+  </select>
+  <select id="listAll" resultMap="UserMap">
+    select * from Users order by user_id desc
+  </select>
+  <update id="update" parameterType="com.example.collab.domain.User">
+    update Users set nickname=#{nickname}, password=#{password} where user_id=#{userId}
+  </update>
+  <update id="freeze">
+    update Users set is_active=0 where user_id=#{id}
+  </update>
+  <update id="unfreeze">
+    update Users set is_active=1 where user_id=#{id}
+  </update>
+</mapper>

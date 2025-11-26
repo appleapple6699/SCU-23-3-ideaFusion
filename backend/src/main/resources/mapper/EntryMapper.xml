@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.collab.mapper.EntryMapper">
+  <resultMap id="EntryMap" type="com.example.collab.domain.Entry">
+    <id property="entryId" column="entry_id"/>
+    <result property="taskId" column="task_id"/>
+    <result property="submitterId" column="submitter_id"/>
+    <result property="summary" column="summary"/>
+    <result property="content" column="content"/>
+    <result property="submitTime" column="submit_time"/>
+    <result property="auditStatus" column="audit_status"/>
+  </resultMap>
+  <insert id="insert" parameterType="com.example.collab.domain.Entry" useGeneratedKeys="true" keyProperty="entryId">
+    insert into Entries(task_id,submitter_id,summary,content,audit_status)
+    values(#{taskId},#{submitterId},#{summary},#{content},#{auditStatus})
+  </insert>
+  <select id="listByTask" resultMap="EntryMap">
+    select * from Entries where task_id=#{taskId} order by submit_time desc
+  </select>
+  <select id="listNeedAudit" resultMap="EntryMap">
+    select * from Entries where audit_status=0 order by submit_time desc
+  </select>
+</mapper>
